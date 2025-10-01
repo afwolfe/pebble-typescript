@@ -6,8 +6,7 @@
     "pebble-app"
   ],
   "scripts": {
-    "webpack": "webpack",
-    "build": "./bundler.sh build",
+    "build": "node esbuild.config.js",
     "clean": "./bundler.sh clean"
   },
   "private": true,
@@ -33,9 +32,7 @@
     }
   },
   "devDependencies": {
-    "ts-loader": "^9.5.2",
-    "typescript": "^5.7.3",
-    "webpack": "^5.97.1",
-    "webpack-cli": "^6.0.1"
+    "esbuild": "^0.25.9",
+    "typescript": "^5.7.3"
   }
 }

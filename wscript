@@ -4,6 +4,8 @@
 # Feel free to customize this to your needs.
 #
 import os.path
+import shutil
+import tempfile
 
 top = '.'
 out = 'build'
@@ -48,6 +50,29 @@ def build(ctx):
 
     ctx.set_group('bundle')    
     ctx.pbl_bundle(binaries=binaries)
+    
+    # Handle JavaScript bundle files  
+    if os.path.exists('dist/pebble-js-app.js'):
+        js_files = ctx.path.ant_glob('dist/pebble-js-app.*')
+        pbw_path = os.path.join(out, os.path.basename(os.path.abspath(os.path.curdir)) + '.pbw')
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            # Extract pbw to temp_dir
+            import zipfile
+            with zipfile.ZipFile(pbw_path, 'r') as pbw:
+                pbw.extractall(temp_dir)
+
+            # Copy JS files into temp_dir
+            for js_file in js_files:
+                shutil.copy(js_file.abspath(), os.path.join(temp_dir, js_file.name))
+
+            # Rezip the folder
+            with zipfile.ZipFile(pbw_path, 'w', zipfile.ZIP_DEFLATED) as pbw:
+                for root, _, files in os.walk(temp_dir):
+                    for file in files:
+                        abs_path = os.path.join(root, file)
+                        rel_path = os.path.relpath(abs_path, temp_dir)
+                        pbw.write(abs_path, rel_path)
 
 
 

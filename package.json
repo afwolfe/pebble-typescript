@@ -6,6 +6,7 @@
     "pebble-app"
   ],
   "scripts": {
+    "postinstall": "npm run build",
     "build": "node esbuild.config.js",
     "clean": "./bundler.sh clean"
   },

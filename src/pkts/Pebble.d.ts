@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 type WatchInfo = {
     platform: 'aplite' | 'basalt' | 'chalk' | 'diorite' | 'emery' | 'unknown';
     model: string
@@ -45,7 +46,7 @@ type TimelineTokenCallback = {
     token: string;
 };
 
-declare var Pebble: {
+declare const Pebble: {
     /**
      * Adds a listener for PebbleKit JS events, such as when an AppMessage is received or the configuration view is opened or closed.
      * @param type The type of the event, from the list described above.

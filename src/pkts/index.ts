@@ -1,5 +1,5 @@
 Pebble.addEventListener("ready",
-    function(e) {
+    function() {
         console.log("Hello world! - Sent from your TypeScript application.");
     }
 );

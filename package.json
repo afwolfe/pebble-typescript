@@ -33,7 +33,10 @@
     }
   },
   "devDependencies": {
-    "esbuild": "^0.25.9",
-    "typescript": "^5.7.3"
+    "@eslint/js": "^9.36.0",
+    "esbuild": "^0.25.10",
+    "eslint": "^9.36.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.45.0"
   }
 }
